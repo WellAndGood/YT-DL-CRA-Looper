@@ -1,0 +1,85 @@
+/* Clip Looper panel - explicit light + dark theming so it's always readable.
+   YouTube sets the `dark` attribute on <html> in dark mode. */
+#clip-looper-panel {
+  --cl-bg: #f2f2f2;
+  --cl-fg: #0f0f0f;
+  --cl-muted: #606060;
+  --cl-border: #cccccc;
+  --cl-field-bg: #ffffff;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 13px;
+  color: var(--cl-fg);
+  background: var(--cl-bg);
+  border: 1px solid var(--cl-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+/* content.js sets data-theme from YouTube's own `dark` attribute, live. */
+#clip-looper-panel[data-theme="dark"] {
+  --cl-bg: #212121;
+  --cl-fg: #f1f1f1;
+  --cl-muted: #aaaaaa;
+  --cl-border: #3f3f3f;
+  --cl-field-bg: #121212;
+}
+
+#clip-looper-panel .cl-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
+#clip-looper-panel .cl-head { justify-content: space-between; margin-bottom: 8px; }
+#clip-looper-panel .cl-title { font-weight: 600; }
+#clip-looper-panel .cl-played { color: var(--cl-muted); }
+#clip-looper-panel .cl-length { color: var(--cl-muted); font-style: italic; margin-left: 2px; }
+
+#clip-looper-panel input[type="text"],
+#clip-looper-panel input[type="number"],
+#clip-looper-panel select {
+  background: var(--cl-field-bg);
+  color: var(--cl-fg);
+  border: 1px solid var(--cl-border);
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+#clip-looper-panel select { cursor: pointer; }
+
+/* ⓘ info icon + hover/focus tooltip */
+#clip-looper-panel .cl-info {
+  position: relative; display: inline-flex; cursor: help;
+  color: var(--cl-muted); font-style: normal; font-weight: normal; outline: none;
+}
+#clip-looper-panel .cl-tip {
+  display: none; position: absolute; left: 0; top: 150%; z-index: 100;
+  width: 250px; padding: 8px 11px; border-radius: 8px;
+  background: #0f0f0f; color: #fff; font-weight: normal; font-style: normal;
+  font-size: 12px; line-height: 1.5; box-shadow: 0 4px 16px rgba(0,0,0,.45);
+}
+#clip-looper-panel .cl-info-r .cl-tip { left: auto; right: 0; }
+#clip-looper-panel .cl-info:hover .cl-tip,
+#clip-looper-panel .cl-info:focus .cl-tip { display: block; }
+#clip-looper-panel .cl-tip-dim { opacity: .7; }
+#clip-looper-panel input[type="number"] { width: 48px; }
+#clip-looper-panel input[type="text"] { width: 64px; }
+#clip-looper-panel button {
+  cursor: pointer; border: 1px solid var(--cl-border); background: transparent;
+  color: inherit; border-radius: 6px; padding: 1px 7px;
+}
+#clip-looper-panel button:hover { background: var(--cl-border); }
+#clip-looper-panel .cl-dl { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--cl-border); }
+#clip-looper-panel .cl-dl-label { color: var(--cl-muted); }
+#clip-looper-panel .cl-dl button { padding: 3px 12px; font-weight: 600; }
+
+/* progress / status toast (bottom-right) */
+#clip-looper-toast {
+  position: fixed; right: 20px; bottom: 20px; z-index: 99999;
+  display: flex; align-items: center; gap: 12px;
+  background: #0f0f0f; color: #fff; padding: 10px 16px; border-radius: 10px;
+  font-family: "Roboto", Arial, sans-serif; font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.45); max-width: 360px;
+}
+#clip-looper-toast[data-kind="done"]      { background: #0a7d28; }
+#clip-looper-toast[data-kind="error"]     { background: #a81414; }
+#clip-looper-toast[data-kind="cancelled"] { background: #555; }
+#clip-looper-toast .cl-cancel {
+  cursor: pointer; border: 1px solid rgba(255,255,255,.6); background: transparent;
+  color: #fff; border-radius: 6px; padding: 2px 10px; font-size: 12px; white-space: nowrap;
+}
+#clip-looper-toast .cl-cancel:hover { background: rgba(255,255,255,.15); }

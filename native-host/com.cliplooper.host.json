@@ -1,0 +1,9 @@
+{
+  "name": "com.cliplooper.host",
+  "description": "Clip Looper native host (runs yt-dlp/ffmpeg locally)",
+  "path": "host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://ebdldaomjcbekaelednipboagheeekoo/"
+  ]
+}

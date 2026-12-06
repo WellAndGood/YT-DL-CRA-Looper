@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Clip Looper for YouTube",
+  "version": "0.8.0",
+  "description": "Loop any portion of a YouTube video, and download the selected portion as a clip or GIF via a local helper.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0xoOXn6YsYiOvdFHjwKhEdYHSKZJA1BmBQvSG2hlxX/VPPAJBYiLtNvrdumQv8FsS7kWffXD1VBp2zxErmkBDuPhBGeWUeNHTUoegTxrZEekAxKCaSHthEXMJoqOTHcTD8VVOP3qaGT/vlrNumos2rT2cVNayYTfLxc8YgdIHqRnRCB8LRqCoG0e3rxmrdn2wEpTSAzQse0w9ITu8biFHKubtsz43EEb9X9W6BlvoSBHkJLZCUD+fU1AF3caiqumVwYfxe85ich3FG3GbptJIgIXGnGY3tUoWZelrRySbha5dAZiBa1MUehSKGoqAEb9RcKNbYJ9nCUafzI27tB6RQIDAQAB",
+  "permissions": [
+    "storage",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/watch*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "panel.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Clip Looper for YouTube"
+  }
+}

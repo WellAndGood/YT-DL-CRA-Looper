@@ -1,0 +1,27 @@
+# --- SECRETS: never commit the extension private key ---
+*.pem
+keys/*.pem
+
+# --- tools fetched at install time (not ours to redistribute) ---
+native-host/yt-dlp.exe
+native-host/ffmpeg.exe
+
+# --- runtime / logs ---
+*.log
+cliplooper.log
+
+# --- build intermediates ---
+*.test
+build/
+
+# --- optional: keep compiled binaries out of git and use GitHub Releases ---
+# Uncomment these two lines if you'd rather ship binaries as Release assets.
+# native-host/host.exe
+# dist/ClipLooper-Setup.exe
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
